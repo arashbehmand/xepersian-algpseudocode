@@ -1,0 +1,80 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+%% algpseudocode must come BEFORE xepersian: xepersian raises an error if the
+%% algorithmic family is loaded after it.
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xepersian-algpseudocode}
+
+\usepackage{xepersian}
+\settextfont[Scale=1]{XBZar}
+\setlatintextfont[Scale=1]{Libertinus Serif}
+\setdigitfont{Yas}
+
+\renewcommand{\algorithmautorefname}{الگوریتم}
+
+\begin{document}
+
+\section*{الگوریتم به پارسی}
+
+\begin{algorithm}[H]
+\caption{بیشینه‌ی یک دنباله}
+\begin{algorithmic}[1]
+\Require دنباله‌ی $A$ با $n$ عضو
+\Ensure بزرگ‌ترین عضو $A$
+\Function{بیشینه}{$A, n$}
+  \State $m \gets A[1]$
+  \For{$i \gets 2$ \textbf{تا} $n$}
+    \If{$A[i] > m$}
+      \State $m \gets A[i]$ \Comment{عضو بزرگ‌تری یافت شد}
+    \ElsIf{$A[i] = m$}
+      \State \textbf{ادامه}
+    \Else
+      \State \textbf{ادامه}
+    \EndIf
+  \EndFor
+  \While{$m < 0$}
+    \State $m \gets 0$
+  \EndWhile
+  \Repeat
+    \State $n \gets n - 1$
+  \Until{$n = 0$}
+  \ForAll{$x \in A$}
+    \State \textbf{بررسی} $x$
+  \EndFor
+  \Loop
+    \State \textbf{توقف}
+  \EndLoop
+  \State \Return $m$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\begin{latin}
+\section*{The same algorithm in an English section}
+
+Inside \verb|latin| the keywords follow the text direction and revert to English.
+
+\begin{algorithm}[H]
+\caption{Maximum of a sequence}
+\begin{algorithmic}[1]
+\Require a sequence $A$ of $n$ elements
+\Ensure the largest element of $A$
+\Function{Max}{$A, n$}
+  \State $m \gets A[1]$
+  \For{$i \gets 2$ \textbf{to} $n$}
+    \If{$A[i] > m$}
+      \State $m \gets A[i]$ \Comment{a larger element was found}
+    \EndIf
+  \EndFor
+  \Repeat
+    \State $n \gets n - 1$
+  \Until{$n = 0$}
+  \State \Return $m$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+\end{latin}
+
+\end{document}

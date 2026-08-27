@@ -1,0 +1,46 @@
+%% xepersian-algpseudocode.sty
+%%
+%% Persian localisation of the algpseudocode keywords.
+%%
+%% xepersian ships algorithmic-xetex-xepersian.def, but it is dated 2010, targets
+%% the obsolete algorithmic package, and localises only \algorithmicrequire and
+%% \algorithmicensure. This file covers every keyword algpseudocode defines, for
+%% the algorithmicx family which superseded it.
+%%
+%% Each keyword follows the current text direction rather than the document
+%% language, so an algorithm inside \begin{latin} ... \end{latin}, such as one in
+%% an English abstract, is typeset with the English keywords.
+%%
+%% algpseudocode must be loaded BEFORE xepersian: xepersian raises an error if
+%% the algorithmic family is loaded after it.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{xepersian-algpseudocode}[2026/08/27 v1.0 Persian keywords for algpseudocode]
+
+\RequirePackage{algpseudocode}
+
+\algrenewcommand\algorithmicend{\textbf{\if@RTL پایان\else end\fi}}
+\algrenewcommand\algorithmicdo{\textbf{\if@RTL انجام بده\else do\fi}}
+\algrenewcommand\algorithmicwhile{\textbf{\if@RTL مادامی که\else while\fi}}
+\algrenewcommand\algorithmicfor{\textbf{\if@RTL برای\else for\fi}}
+\algrenewcommand\algorithmicforall{\textbf{\if@RTL به ازای هر\else for all\fi}}
+\algrenewcommand\algorithmicloop{\textbf{\if@RTL حلقه\else loop\fi}}
+\algrenewcommand\algorithmicrepeat{\textbf{\if@RTL تکرار کن\else repeat\fi}}
+\algrenewcommand\algorithmicuntil{\textbf{\if@RTL تا اینکه\else until\fi}}
+\algrenewcommand\algorithmicprocedure{\textbf{\if@RTL رویه\else procedure\fi}}
+\algrenewcommand\algorithmicfunction{\textbf{\if@RTL تابع\else function\fi}}
+\algrenewcommand\algorithmicif{\textbf{\if@RTL اگر\else if\fi}}
+\algrenewcommand\algorithmicthen{\textbf{\if@RTL آنگاه\else then\fi}}
+\algrenewcommand\algorithmicelse{\textbf{\if@RTL در غیر این صورت\else else\fi}}
+\algrenewcommand\algorithmicrequire{\textbf{\if@RTL ورودی:\else Require:\fi}}
+\algrenewcommand\algorithmicensure{\textbf{\if@RTL خروجی:\else Ensure:\fi}}
+\algrenewcommand\algorithmicreturn{\textbf{\if@RTL بازگردان\else return\fi}}
+
+%% The default comment marker is \triangleright, which points away from the text
+%% in a right-to-left algorithm. Mirror it.
+\algrenewcommand\algorithmiccomment[1]{%
+  \hfill\ensuremath{\if@RTL\triangleleft\else\triangleright\fi}\ #1}
+
+%% Procedure and function names are not Persian words, so leave them Latin.
+\algrenewcommand\textproc{\textsc}
+
+\endinput
